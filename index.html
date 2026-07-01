@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>王奕 — AI 视觉设计师 · 作品集</title>
+<title>王奕 — AIGC 视觉设计师 · 作品集</title>
 <style>
 :root{
   --bg:#03050a; --surface:rgba(10,20,40,.5);
   --border:rgba(56,189,248,.1); --border-glow:rgba(56,189,248,.3);
   --text:#e2e8f0; --dim:#64748b; --faint:#1e293b;
   --cyan:#38bdf8; --purple:#a78bfa; --pink:#f472b6;
-  --green:#4ade80;
+  --green:#4ade80; --amber:#fbbf24;
   --radius:10px;
   --font:"PingFang SC","Microsoft YaHei","Noto Sans SC",-apple-system,sans-serif;
   --mono:"JetBrains Mono","SF Mono","Cascadia Code",monospace;
@@ -39,7 +39,6 @@ body{
   background:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(56,189,248,.04),transparent 70%);
 }
 
-/* ===== Scanline Overlay ===== */
 .scanline{
   position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.025;
   background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(56,189,248,.5) 2px,rgba(56,189,248,.5) 3px);
@@ -80,7 +79,7 @@ nav.on::before{opacity:.6}
 .sec-label::before{content:'';width:24px;height:1px;background:var(--cyan)}
 .sec-hd{margin-bottom:3.5rem}
 .sec-hd h2{font-size:2.2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.5rem}
-.sec-hd .sub{color:var(--dim);font-size:.88rem;max-width:500px}
+.sec-hd .sub{color:var(--dim);font-size:.88rem;max-width:600px;line-height:1.7}
 
 /* ===== Hero ===== */
 .hero{
@@ -99,15 +98,15 @@ nav.on::before{opacity:.6}
   padding:4px 16px;border-radius:20px;
   border:1px solid rgba(56,189,248,.2);background:rgba(56,189,248,.05);
   font-family:var(--mono);font-size:.68rem;color:var(--cyan);
-  letter-spacing:.1em;margin-bottom:2.5rem;
+  letter-spacing:.1em;margin-bottom:2rem;
   animation:fadeIn .6s ease-out;
 }
 .hero-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
 .hero-inner h1{
-  font-size:clamp(2.8rem,6vw,4.2rem);font-weight:900;
-  line-height:1.15;letter-spacing:-.03em;margin-bottom:1.5rem;
+  font-size:clamp(2.4rem,5.5vw,3.8rem);font-weight:900;
+  line-height:1.2;letter-spacing:-.03em;margin-bottom:1.2rem;
   animation:fadeIn .8s .1s ease-out both;
 }
 .hero-inner h1 .gradient{
@@ -115,8 +114,15 @@ nav.on::before{opacity:.6}
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
   background-clip:text;
 }
+.hero-inner .strap{
+  font-size:1rem;color:var(--dim);max-width:560px;margin:0 auto 1.8rem;
+  line-height:1.8;
+  animation:fadeIn .8s .2s ease-out both;
+}
+.hero-inner .strap em{font-style:normal;color:var(--cyan);font-weight:500}
+
 .hero-indicators{
-  display:flex;gap:3rem;justify-content:center;margin:2rem 0;
+  display:flex;gap:3rem;justify-content:center;margin:1.6rem 0;
   animation:fadeIn .8s .3s ease-out both;
 }
 .hero-indicators .ind .val{
@@ -155,13 +161,19 @@ nav.on::before{opacity:.6}
 .art-card .img-wrap{aspect-ratio:3/4;overflow:hidden}
 .art-card .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .art-card:hover .img-wrap img{transform:scale(1.05)}
-.art-card .art-label{
-  position:absolute;bottom:0;left:0;right:0;padding:.8rem 1rem;
-  background:linear-gradient(180deg,transparent,rgba(3,5,10,.9));
-  font-size:.75rem;font-weight:600;opacity:0;transform:translateY(6px);
+.art-card .art-info{
+  position:absolute;bottom:0;left:0;right:0;padding:.9rem 1rem;
+  background:linear-gradient(180deg,transparent,rgba(3,5,10,.92) 40%);
+  opacity:0;transform:translateY(6px);
   transition:all .3s var(--ease);
+  display:flex;flex-direction:column;gap:2px;
 }
-.art-card:hover .art-label{opacity:1;transform:translateY(0)}
+.art-card:hover .art-info{opacity:1;transform:translateY(0)}
+.art-card .art-info .name{font-size:.82rem;font-weight:700}
+.art-card .art-info .tech{
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;
+  color:var(--cyan);
+}
 
 /* ===== Horizontal ===== */
 .h-scroll-wrap{margin:0 -2.5rem;padding:0 2.5rem;position:relative}
@@ -184,6 +196,7 @@ nav.on::before{opacity:.6}
 .hs-card .hs-body{padding:1rem 1.1rem}
 .hs-card .hs-tag{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:var(--cyan)}
 .hs-card .hs-body h4{font-size:.88rem;font-weight:700;margin-top:2px}
+.hs-card .hs-body .hs-tech{font-size:.68rem;color:var(--dim);margin-top:2px}
 .hs-nav{
   position:absolute;top:50%;transform:translateY(-50%);z-index:3;
   width:34px;height:34px;border-radius:50%;
@@ -214,7 +227,27 @@ nav.on::before{opacity:.6}
 .vid-card .vid-body{padding:1.2rem}
 .vid-card .vid-tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--cyan)}
 .vid-card .vid-body h3{font-size:1rem;font-weight:700;margin:.2rem 0 4px}
+.vid-card .vid-body .vid-tech{font-size:.72rem;color:var(--dim);margin-bottom:6px}
 .vid-card .vid-body p{font-size:.76rem;color:var(--dim)}
+
+/* ===== Pipeline ===== */
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:-1rem}
+.pipe-step{
+  text-align:center;padding:1.8rem 1rem;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);position:relative;
+  transition:all .35s var(--ease);
+}
+.pipe-step::after{
+  content:'→';position:absolute;right:-1rem;top:50%;transform:translateY(-50%);
+  font-family:var(--mono);color:var(--faint);font-size:1.4rem;pointer-events:none;
+}
+.pipe-step:last-child::after{display:none}
+.pipe-step:hover{border-color:var(--border-glow)}
+.pipe-step .ps-icon{font-size:1.8rem;margin-bottom:.8rem}
+.pipe-step .ps-title{font-family:var(--mono);font-size:.72rem;font-weight:700;color:var(--cyan);letter-spacing:.08em;margin-bottom:.4rem}
+.pipe-step .ps-desc{font-size:.72rem;color:var(--dim);line-height:1.6}
+@media(max-width:768px){.pipeline{grid-template-columns:repeat(2,1fr)}.pipe-step::after{display:none}}
 
 /* ===== Skills ===== */
 .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.8rem}
@@ -277,64 +310,67 @@ footer .ft-note{font-size:.68rem;color:var(--faint);margin-top:.8rem}
 <nav id="nav">
   <div class="logo">WY<span>.ai</span></div>
   <div class="links">
-    <a href="#works">WORKS</a>
-    <a href="#game">ASSETS</a>
-    <a href="#video">VIDEO</a>
-    <a href="#about">ABOUT</a>
+    <a href="#works">AI 绘画</a>
+    <a href="#game">游戏素材</a>
+    <a href="#video">AI 视频</a>
+    <a href="#about">技术栈</a>
   </div>
 </nav>
 
 <!-- ===== Hero ===== -->
 <section class="hero">
   <div class="hero-inner">
-    <div class="hero-chip"><span class="dot"></span> AI VISUAL DESIGNER</div>
+    <div class="hero-chip"><span class="dot"></span> AIGC VISUAL DESIGNER</div>
     <h1>
-      用<span class="gradient">智能</span>驱动<br>视觉创作的<span class="gradient">下一帧</span>
+      <span class="gradient">AI 原生</span>创作<br>从提示词到成品的<span class="gradient">全流程</span>
     </h1>
+    <p class="strap">精通 <em>Stable Diffusion + ControlNet + LoRA</em> 角色生成管线，<em>AI 视频生成 + 后期精剪</em> 全链路。不是"用一下 AI"，是<em>把 AI 当画笔</em>。</p>
     <div class="hero-indicators">
       <div class="ind">
         <span class="val">152</span><span class="unit">万</span>
-        <span class="lbl">B站播放量</span>
+        <span class="lbl">B站 AIGC 作品播放</span>
       </div>
       <div class="ind">
         <span class="val">30</span><span class="unit">+</span>
-        <span class="lbl">AI 角色设计</span>
+        <span class="lbl">AI 角色·风格一致</span>
       </div>
       <div class="ind">
         <span class="val">3</span><span class="unit">年</span>
-        <span class="lbl">创作经验</span>
+        <span class="lbl">AIGC 创作经验</span>
       </div>
     </div>
     <div class="hero-tags">
       <span class="hl">Stable Diffusion</span>
-      <span>ControlNet</span>
-      <span>LoRA</span>
-      <span class="hl">Premiere Pro</span>
+      <span class="hl">ControlNet</span>
+      <span class="hl">LoRA 训练</span>
+      <span>ComfyUI</span>
+      <span>img2img · inpaint</span>
+      <span class="hl">AI 视频生成</span>
+      <span>Premiere Pro</span>
       <span>After Effects</span>
-      <span>Photoshop</span>
     </div>
   </div>
 </section>
 
-<!-- ===== Works ===== -->
+<!-- ===== AI 绘画 ===== -->
 <section class="sec" id="works">
   <div class="sec-inner reveal">
     <div class="sec-hd">
-      <div class="sec-label">// GALLERY</div>
-      <h2>角色设计</h2>
-      <p class="sub">Stable Diffusion 驱动的二次元角色创作 — Fate、BanG Dream!、原创系列</p>
+      <div class="sec-label">// AI ILLUSTRATION</div>
+      <h2>AI 角色设计</h2>
+      <p class="sub">全流程 Stable Diffusion 管线 —— 从提示词工程、ControlNet 姿态控制、LoRA 风格微调，到 img2img 迭代精修。覆盖 Fate、BanG Dream! 等 IP 的二创角色及原创设计，风格统一、角色辨识度高。</p>
     </div>
     <div class="gallery-grid" id="galleryGrid"></div>
   </div>
 </section>
 
-<!-- ===== Game ===== -->
+<!-- ===== 游戏素材 ===== -->
 <section class="sec" id="game">
   <div class="sec-inner reveal">
     <div class="sec-hd">
-      <div class="sec-label">// GAME ASSETS</div>
-      <h2>游戏素材</h2>
-      <p class="sub">AI 生成的统一风格角色立绘、UI 界面、加载画面</p>
+      <div class="sec-label">// AI GAME ASSETS</div>
+      <h2>游戏素材管线</h2>
+      <p class="sub">用 LoRA 锁定角色风格后，批量生成统一画风的立绘、UI 界面、加载画面。一套 prompt template + 固定 seed range，确保 10+ 角色之间风格高度一致，可直接对接游戏引擎。</p>
     </div>
     <div class="h-scroll-wrap">
       <div class="h-scroll" id="hScroll"></div>
@@ -344,45 +380,80 @@ footer .ft-note{font-size:.68rem;color:var(--faint);margin-top:.8rem}
   </div>
 </section>
 
-<!-- ===== Video ===== -->
+<!-- ===== AI 视频 ===== -->
 <section class="sec" id="video">
   <div class="sec-inner reveal">
     <div class="sec-hd">
-      <div class="sec-label">// VIDEO</div>
-      <h2>视频创作</h2>
-      <p class="sub">AI 生成 + 后期剪辑的全流程视频作品</p>
+      <div class="sec-label">// AI VIDEO</div>
+      <h2>AI 视频创作</h2>
+      <p class="sub">AI 生成动画素材 → 后期精剪合成 → 音画节奏匹配。不是简单的图生视频，而是把 AI 产出作为素材层，用剪辑思维重塑叙事节奏。</p>
     </div>
     <div class="vid-grid" id="vidGrid"></div>
   </div>
 </section>
 
-<!-- ===== About ===== -->
+<!-- ===== AIGC 工作流 ===== -->
+<section class="sec" id="pipeline" style="padding-top:0">
+  <div class="sec-inner reveal">
+    <div class="sec-hd">
+      <div class="sec-label">// PIPELINE</div>
+      <h2>AIGC 工作流</h2>
+      <p class="sub">我的创作不是"点一下生成"，而是一套完整的工业化管线</p>
+    </div>
+    <div class="pipeline">
+      <div class="pipe-step">
+        <div class="ps-icon">💬</div>
+        <div class="ps-title">PROMPT ENGINEER</div>
+        <div class="ps-desc">提示词工程<br>负向词精调<br>风格关键词库</div>
+      </div>
+      <div class="pipe-step">
+        <div class="ps-icon">🎛️</div>
+        <div class="ps-title">CONTROL</div>
+        <div class="ps-desc">ControlNet 姿态<br>LoRA 风格锁定<br>img2img 迭代</div>
+      </div>
+      <div class="pipe-step">
+        <div class="ps-icon">🔁</div>
+        <div class="ps-title">ITERATE</div>
+        <div class="ps-desc">批量生成→筛选<br>inpaint 精修<br>一致性校验</div>
+      </div>
+      <div class="pipe-step">
+        <div class="ps-icon">🎬</div>
+        <div class="ps-title">COMPOSITE</div>
+        <div class="ps-desc">PR/AE 后期合成<br>AI 视频素材层<br>音画节奏输出</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 技术栈 ===== -->
 <section class="sec" id="about">
   <div class="sec-inner reveal">
     <div class="sec-hd">
       <div class="sec-label">// STACK</div>
       <h2>技术栈</h2>
-      <p class="sub">覆盖 AI 绘画 · 后期 · 游戏素材的全链路创作能力</p>
+      <p class="sub">以 AI 工具链为核心，后期能力为辅助，形成完整的 AIGC 创作闭环</p>
     </div>
     <div class="skills-grid" id="skillsGrid">
-      <div class="skill-tile" data-fill="92"><div class="st-icon">🎨</div><div class="st-name">Stable Diffusion</div><div class="st-desc">ControlNet · LoRA · img2img · 角色一致性</div><div class="st-bar"><div class="fill"></div></div></div>
-      <div class="skill-tile" data-fill="88"><div class="st-icon">🎬</div><div class="st-name">Premiere Pro</div><div class="st-desc">剪辑 · 节奏 · 转场 · 3年实战</div><div class="st-bar"><div class="fill"></div></div></div>
+      <div class="skill-tile" data-fill="95"><div class="st-icon">🖼️</div><div class="st-name">Stable Diffusion</div><div class="st-desc">文生图 · 图生图 · ControlNet · LoRA · inpaint</div><div class="st-bar"><div class="fill"></div></div></div>
+      <div class="skill-tile" data-fill="85"><div class="st-icon">🔗</div><div class="st-name">ComfyUI 工作流</div><div class="st-desc">节点编排 · 批量管线 · 自动化出图</div><div class="st-bar"><div class="fill"></div></div></div>
+      <div class="skill-tile" data-fill="88"><div class="st-icon">🎥</div><div class="st-name">AI 视频生成</div><div class="st-desc">AnimateDiff · 图生视频 · 后期合成</div><div class="st-bar"><div class="fill"></div></div></div>
+      <div class="skill-tile" data-fill="82"><div class="st-icon">📐</div><div class="st-name">Prompt Engineering</div><div class="st-desc">提示词库 · 风格标签 · 迭代优化</div><div class="st-bar"><div class="fill"></div></div></div>
+      <div class="skill-tile" data-fill="87"><div class="st-icon">🎬</div><div class="st-name">Premiere Pro</div><div class="st-desc">剪辑 · 节奏 · 转场 · 3年实战</div><div class="st-bar"><div class="fill"></div></div></div>
       <div class="skill-tile" data-fill="78"><div class="st-icon">✨</div><div class="st-name">After Effects</div><div class="st-desc">动态图形 · 特效合成</div><div class="st-bar"><div class="fill"></div></div></div>
-      <div class="skill-tile" data-fill="85"><div class="st-icon">🎮</div><div class="st-name">游戏素材制作</div><div class="st-desc">立绘 · UI · 加载界面 · 全流程</div><div class="st-bar"><div class="fill"></div></div></div>
       <div class="skill-tile" data-fill="90"><div class="st-icon">🎵</div><div class="st-name">MAD / AMV</div><div class="st-desc">B站 152 万播放 · 音画同步</div><div class="st-bar"><div class="fill"></div></div></div>
-      <div class="skill-tile" data-fill="80"><div class="st-icon">📸</div><div class="st-name">Photoshop</div><div class="st-desc">精修 · 合成 · 纹理加工</div><div class="st-bar"><div class="fill"></div></div></div>
+      <div class="skill-tile" data-fill="80"><div class="st-icon">🖌️</div><div class="st-name">Photoshop 精修</div><div class="st-desc">AI 出图后处理 · 纹理 · 合成</div><div class="st-bar"><div class="fill"></div></div></div>
     </div>
   </div>
 </section>
 
 <footer>
-  <p class="ft-text"><b>王奕</b> · AI 视觉设计师</p>
+  <p class="ft-text"><b>王奕</b> · AIGC 视觉设计师 · 兰州</p>
   <div class="ft-links">
     <a href="https://space.bilibili.com/" target="_blank" rel="noopener">Bilibili</a>
     <a href="#">小红书</a>
     <a href="mailto:wangyi@example.com">Email</a>
   </div>
-  <p class="ft-note">© 2026 WANG YI · AI-POWERED CREATIVITY</p>
+  <p class="ft-note">AI-NATIVE CREATIVITY · 从提示词到成品的全流程</p>
 </footer>
 
 <!-- Lightbox -->
@@ -417,32 +488,32 @@ document.querySelectorAll('.skill-tile').forEach(el=>sbObs.observe(el));
 
 // ===== Data =====
 const artworks=[
-  {file:'初华.png',name:'初华'},
-  {file:'喵梦.png',name:'喵梦'},
-  {file:'海铃.png',name:'海铃'},
-  {file:'西格莉卡.png',name:'西格莉卡'},
-  {file:'千咲.png',name:'千咲'},
-  {file:'Altria.png',name:'Altria'},
-  {file:'Altria2.png',name:'Altria II'},
-  {file:'astolf.png',name:'Astolfo'},
-  {file:'M2ortis.png',name:'Mortis II'},
-  {file:'Mordred.png',name:'Mordred'},
-  {file:'Mortis.png',name:'Mortis'},
-  {file:'saber2.png',name:'Saber II'},
-  {file:'初音未来.png',name:'初音未来'},
-  {file:'m7zgxpxQiCyl9VQhwbHsK.png',name:'Concept Art'},
+  {file:'初华.png',name:'初华',tech:'SD + LoRA · ControlNet'},
+  {file:'喵梦.png',name:'喵梦',tech:'SD · img2img 迭代'},
+  {file:'海铃.png',name:'海铃',tech:'SD + LoRA · 风格一致'},
+  {file:'西格莉卡.png',name:'西格莉卡',tech:'SD · ControlNet 姿态'},
+  {file:'千咲.png',name:'千咲',tech:'SD + LoRA · inpaint'},
+  {file:'Altria.png',name:'Altria',tech:'SD · 提示词精调'},
+  {file:'Altria2.png',name:'Altria II',tech:'SD · img2img 迭代'},
+  {file:'astolf.png',name:'Astolfo',tech:'SD + LoRA · 角色一致'},
+  {file:'M2ortis.png',name:'Mortis II',tech:'SD · ControlNet 控制'},
+  {file:'Mordred.png',name:'Mordred',tech:'SD · inpaint 精修'},
+  {file:'Mortis.png',name:'Mortis',tech:'SD + LoRA · 表情微调'},
+  {file:'saber2.png',name:'Saber II',tech:'SD · img2img · 迭代'},
+  {file:'初音未来.png',name:'初音未来',tech:'SD · 风格迁移'},
+  {file:'m7zgxpxQiCyl9VQhwbHsK.png',name:'Concept Art',tech:'SD · 概念设计'},
 ];
 const gameAssets=[
-  {file:'game/material1.png',name:'角色素材 01',cat:'CHARACTER'},
-  {file:'game/material2.png',name:'角色素材 02',cat:'CHARACTER'},
-  {file:'game/loading.png',name:'加载界面设计',cat:'UI DESIGN'},
-  {file:'game/chars/1878075c-ab39-4d29-bd3d-f43cc00ccdce.png',name:'角色立绘 01',cat:'CHARACTER'},
-  {file:'game/chars/afe096e2-bf6b-4ef8-8e2f-97be9ea56939.png',name:'角色立绘 02',cat:'CHARACTER'},
-  {file:'game/chars/b89cdae6-39fc-48bf-aba7-6926b0617eb2.png',name:'角色立绘 03',cat:'CHARACTER'},
-  {file:'game/chars/b93b584b-31e8-4acd-b42e-6533c1590cb6.png',name:'角色立绘 04',cat:'CHARACTER'},
-  {file:'game/chars/be6f620d-e837-4d74-a5c7-e85934770a8c.png',name:'角色立绘 05',cat:'CHARACTER'},
-  {file:'game/chars/c45c62e4-1f42-49b9-9fda-01a00478e8c9.png',name:'角色立绘 06',cat:'CHARACTER'},
-  {file:'game/chars/d2b32f2b-703c-46be-b9c9-5acef98338f6.png',name:'角色立绘 07',cat:'CHARACTER'},
+  {file:'game/material1.png',name:'角色素材 01',cat:'CHARACTER',tech:'LoRA 批生成'},
+  {file:'game/material2.png',name:'角色素材 02',cat:'CHARACTER',tech:'LoRA 批生成'},
+  {file:'game/loading.png',name:'加载界面设计',cat:'UI DESIGN',tech:'SD + 后期合成'},
+  {file:'game/chars/1878075c-ab39-4d29-bd3d-f43cc00ccdce.png',name:'角色立绘 01',cat:'CHARACTER',tech:'LoRA 风格锁定'},
+  {file:'game/chars/afe096e2-bf6b-4ef8-8e2f-97be9ea56939.png',name:'角色立绘 02',cat:'CHARACTER',tech:'LoRA 风格锁定'},
+  {file:'game/chars/b89cdae6-39fc-48bf-aba7-6926b0617eb2.png',name:'角色立绘 03',cat:'CHARACTER',tech:'LoRA 批量生成'},
+  {file:'game/chars/b93b584b-31e8-4acd-b42e-6533c1590cb6.png',name:'角色立绘 04',cat:'CHARACTER',tech:'LoRA 批量生成'},
+  {file:'game/chars/be6f620d-e837-4d74-a5c7-e85934770a8c.png',name:'角色立绘 05',cat:'CHARACTER',tech:'固定 seed 管线'},
+  {file:'game/chars/c45c62e4-1f42-49b9-9fda-01a00478e8c9.png',name:'角色立绘 06',cat:'CHARACTER',tech:'固定 seed 管线'},
+  {file:'game/chars/d2b32f2b-703c-46be-b9c9-5acef98338f6.png',name:'角色立绘 07',cat:'CHARACTER',tech:'LoRA 一致风格'},
 ];
 
 // Gallery
@@ -451,7 +522,7 @@ artworks.forEach((a,i)=>{
   const el=document.createElement('div');
   el.className='art-card';
   el.style.transitionDelay=`${i*40}ms`;
-  el.innerHTML=`<div class="img-wrap"><img src="assets/art/${a.file}" alt="${a.name}" loading="lazy"></div><div class="art-label">${a.name}</div>`;
+  el.innerHTML=`<div class="img-wrap"><img src="assets/art/${a.file}" alt="${a.name}" loading="lazy"></div><div class="art-info"><span class="name">${a.name}</span><span class="tech">${a.tech}</span></div>`;
   el.addEventListener('click',()=>openLB(i));
   gGrid.appendChild(el);ro.observe(el);
 });
@@ -462,7 +533,7 @@ gameAssets.forEach((a,i)=>{
   const el=document.createElement('div');
   el.className='hs-card';
   el.style.transitionDelay=`${i*50}ms`;
-  el.innerHTML=`<div class="hs-img"><img src="assets/${a.file}" alt="${a.name}" loading="lazy"></div><div class="hs-body"><div class="hs-tag">${a.cat}</div><h4>${a.name}</h4></div>`;
+  el.innerHTML=`<div class="hs-img"><img src="assets/${a.file}" alt="${a.name}" loading="lazy"></div><div class="hs-body"><div class="hs-tag">${a.cat}</div><h4>${a.name}</h4><div class="hs-tech">${a.tech}</div></div>`;
   el.addEventListener('click',()=>openLB(artworks.length+i));
   hScroll.appendChild(el);ro.observe(el);
 });
@@ -471,16 +542,16 @@ document.getElementById('hsNext').addEventListener('click',()=>hScroll.scrollBy(
 
 // Videos
 const vids=[
-  {thumb:'assets/videos/chunlan-cover.jpg',tag:'AI ANIMATION',title:'黑木智子 · 春岚',desc:'全 AI 生成角色动画'},
-  {thumb:'assets/videos/xiangzi-cover.jpg',tag:'AI CREATIVE',title:'庭中协奏 · 丰川祥子',desc:'BanG Dream! 后室主题'},
-  {thumb:'assets/videos/guitar-data.png',tag:'CREATIVE EDIT',title:'那个带走我吉他的女孩',desc:'叙事型创意短片'},
+  {thumb:'assets/videos/chunlan-cover.jpg',tag:'AI ANIMATION',title:'黑木智子 · 春岚',tech:'AnimateDiff + PR 后期',desc:'全 AI 生成角色动画，人工精剪节奏匹配'},
+  {thumb:'assets/videos/xiangzi-cover.jpg',tag:'AI CREATIVE',title:'庭中协奏 · 丰川祥子',tech:'SD 图生视频 + AE 合成',desc:'BanG Dream! 后室主题 AI 短片'},
+  {thumb:'assets/videos/guitar-data.png',tag:'AI COMPOSITE',title:'那个带走我吉他的女孩',tech:'AI 素材层 + PR 叙事剪辑',desc:'AI 生成素材 + 人工剪辑叙事重构'},
 ];
 const vidGrid=document.getElementById('vidGrid');
 vids.forEach((v,i)=>{
   const el=document.createElement('div');
   el.className='vid-card';
   el.style.transitionDelay=`${i*70}ms`;
-  el.innerHTML=`<div class="vid-thumb"><img src="${v.thumb}" alt="${v.title}" loading="lazy"><div class="play"><svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="19" fill="none" stroke="rgba(56,189,248,.5)" stroke-width="1.2"/><polygon points="16,12 16,30 30,21" fill="#38bdf8"/></svg></div></div><div class="vid-body"><div class="vid-tag">${v.tag}</div><h3>${v.title}</h3><p>${v.desc}</p></div>`;
+  el.innerHTML=`<div class="vid-thumb"><img src="${v.thumb}" alt="${v.title}" loading="lazy"><div class="play"><svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="19" fill="none" stroke="rgba(56,189,248,.5)" stroke-width="1.2"/><polygon points="16,12 16,30 30,21" fill="#38bdf8"/></svg></div></div><div class="vid-body"><div class="vid-tag">${v.tag}</div><h3>${v.title}</h3><div class="vid-tech">${v.tech}</div><p>${v.desc}</p></div>`;
   vidGrid.appendChild(el);ro.observe(el);
 });
 
