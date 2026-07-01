@@ -6,12 +6,14 @@
 <title>王奕 — AI 视觉设计师 · 作品集</title>
 <style>
 :root{
-  --bg:#050508; --surface:rgba(255,255,255,.03);
-  --border:rgba(255,255,255,.06); --border-hover:rgba(255,255,255,.12);
-  --text:#e8e6f0; --dim:#6b6880; --faint:#2d2a3a;
-  --accent:#a78bfa; --accent2:#818cf8;
-  --radius:12px;
+  --bg:#03050a; --surface:rgba(10,20,40,.5);
+  --border:rgba(56,189,248,.1); --border-glow:rgba(56,189,248,.3);
+  --text:#e2e8f0; --dim:#64748b; --faint:#1e293b;
+  --cyan:#38bdf8; --purple:#a78bfa; --pink:#f472b6;
+  --green:#4ade80;
+  --radius:10px;
   --font:"PingFang SC","Microsoft YaHei","Noto Sans SC",-apple-system,sans-serif;
+  --mono:"JetBrains Mono","SF Mono","Cascadia Code",monospace;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -22,79 +24,126 @@ body{
 }
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-thumb{background:var(--faint);border-radius:2px}
-::selection{background:rgba(167,139,250,.25);color:#fff}
+::selection{background:rgba(56,189,248,.25);color:#fff}
+
+/* ===== Grid BG ===== */
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(56,189,248,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(56,189,248,.03) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.grid-bg::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(56,189,248,.04),transparent 70%);
+}
+
+/* ===== Scanline Overlay ===== */
+.scanline{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.025;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(56,189,248,.5) 2px,rgba(56,189,248,.5) 3px);
+}
 
 /* ===== Nav ===== */
 nav{
   position:fixed;top:0;left:0;right:0;z-index:100;
   padding:1rem 2.5rem;display:flex;justify-content:space-between;align-items:center;
-  transition:background .4s,backdrop-filter .4s,border .4s;
+  transition:background .4s,border .4s;
 }
-nav.on{background:rgba(5,5,8,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
-.logo{font-weight:700;font-size:1rem;color:var(--text);letter-spacing:-.01em}
-.links{display:flex;gap:2.4rem}
+nav.on{background:rgba(3,5,10,.9);border-bottom:1px solid var(--border)}
+nav::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  opacity:0;transition:opacity .4s;
+}
+nav.on::before{opacity:.6}
+.logo{
+  font-family:var(--mono);font-size:.85rem;font-weight:600;
+  color:var(--cyan);letter-spacing:.1em;
+}
+.logo span{color:var(--dim)}
+.links{display:flex;gap:2.5rem}
 .links a{
-  color:var(--dim);text-decoration:none;font-size:.78rem;font-weight:500;
-  letter-spacing:.04em;transition:color .25s;
+  color:var(--dim);text-decoration:none;font-size:.75rem;font-weight:500;
+  letter-spacing:.06em;transition:color .25s;
 }
-.links a:hover{color:var(--text)}
+.links a:hover,.links a.active{color:var(--cyan)}
 
 /* ===== Section ===== */
 .sec{position:relative;z-index:1;padding:6rem 2.5rem}
 .sec-inner{max-width:1100px;margin:0 auto}
 .sec-label{
-  font-size:.68rem;font-weight:600;letter-spacing:.2em;color:var(--accent);
-  text-transform:uppercase;margin-bottom:.5rem;
+  font-family:var(--mono);font-size:.65rem;font-weight:600;letter-spacing:.2em;
+  color:var(--cyan);margin-bottom:.6rem;display:flex;align-items:center;gap:.6rem;
 }
+.sec-label::before{content:'';width:24px;height:1px;background:var(--cyan)}
 .sec-hd{margin-bottom:3.5rem}
 .sec-hd h2{font-size:2.2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.5rem}
-.sec-hd .sub{color:var(--dim);font-size:.88rem;max-width:480px;line-height:1.7}
+.sec-hd .sub{color:var(--dim);font-size:.88rem;max-width:500px}
 
 /* ===== Hero ===== */
 .hero{
-  min-height:100vh;display:flex;align-items:center;padding:0 2.5rem;
-  position:relative;z-index:1;
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;z-index:1;padding:0 2.5rem;
 }
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1100px;margin:0 auto;width:100%}
-.hero-text h1{
-  font-size:clamp(2.6rem,5vw,3.8rem);font-weight:900;
-  line-height:1.1;letter-spacing:-.03em;margin-bottom:1.2rem;
+.hero::before{
+  content:'';position:absolute;top:25%;left:50%;transform:translate(-50%,-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(56,189,248,.06),transparent 70%);
+  pointer-events:none;
 }
-.hero-text h1 .hi{color:var(--accent)}
-.hero-text .role{
-  font-size:1.05rem;color:var(--dim);margin-bottom:2rem;line-height:1.7;
+.hero-inner{text-align:center;max-width:900px;position:relative}
+.hero-chip{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:4px 16px;border-radius:20px;
+  border:1px solid rgba(56,189,248,.2);background:rgba(56,189,248,.05);
+  font-family:var(--mono);font-size:.68rem;color:var(--cyan);
+  letter-spacing:.1em;margin-bottom:2.5rem;
+  animation:fadeIn .6s ease-out;
 }
-.hero-text .role b{color:var(--text);font-weight:600}
-.hero-stats{
-  display:flex;gap:2.5rem;
-  padding:1.5rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+.hero-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero-inner h1{
+  font-size:clamp(2.8rem,6vw,4.2rem);font-weight:900;
+  line-height:1.15;letter-spacing:-.03em;margin-bottom:1.5rem;
+  animation:fadeIn .8s .1s ease-out both;
 }
-.hero-stats .stat .n{font-size:1.5rem;font-weight:800;color:var(--text);letter-spacing:-.02em}
-.hero-stats .stat .l{font-size:.7rem;color:var(--dim);letter-spacing:.08em;margin-top:2px}
-.hero-visual{
-  aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;
-  background:linear-gradient(135deg,rgba(167,139,250,.08),rgba(129,140,248,.04));
-  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
-  position:relative;
+.hero-inner h1 .gradient{
+  background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
 }
-.hero-visual img{width:100%;height:100%;object-fit:cover}
-.hero-visual::after{
-  content:'';position:absolute;inset:-1px;border-radius:var(--radius);
-  background:linear-gradient(135deg,var(--accent),transparent 50%,transparent);
-  opacity:.15;pointer-events:none;
+.hero-indicators{
+  display:flex;gap:3rem;justify-content:center;margin:2rem 0;
+  animation:fadeIn .8s .3s ease-out both;
 }
-@media(max-width:768px){
-  .hero-grid{grid-template-columns:1fr;gap:2.5rem}
-  .hero-visual{aspect-ratio:1/1;max-width:260px;margin:0 auto}
-  .hero{text-align:center;padding:6rem 1.2rem 3rem;min-height:auto}
-  .hero-stats{justify-content:center}
-  .sec{padding:3.5rem 1.2rem}
-  .sec-hd h2{font-size:1.6rem}
+.hero-indicators .ind .val{
+  font-family:var(--mono);font-size:1.6rem;font-weight:700;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
 }
+.hero-indicators .ind .unit{font-size:.85rem;color:var(--cyan)}
+.hero-indicators .ind .lbl{display:block;font-size:.68rem;color:var(--dim);letter-spacing:.08em;margin-top:2px}
+
+.hero-tags{
+  display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeIn .8s .5s ease-out both;
+}
+.hero-tags span{
+  padding:6px 14px;border-radius:6px;
+  border:1px solid var(--border);font-size:.72rem;color:var(--dim);
+  letter-spacing:.04em;
+}
+.hero-tags span.hl{border-color:rgba(56,189,248,.25);color:var(--cyan)}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
 /* ===== Gallery ===== */
 .gallery-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
   gap:1rem;
 }
 .art-card{
@@ -102,22 +151,20 @@ nav.on{background:rgba(5,5,8,.88);backdrop-filter:blur(20px);border-bottom:1px s
   background:var(--surface);border:1px solid var(--border);
   transition:all .4s var(--ease);cursor:pointer;
 }
-.art-card:hover{border-color:var(--border-hover);transform:translateY(-2px)}
+.art-card:hover{border-color:var(--border-glow);box-shadow:0 0 30px rgba(56,189,248,.06)}
 .art-card .img-wrap{aspect-ratio:3/4;overflow:hidden}
 .art-card .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
-.art-card:hover .img-wrap img{transform:scale(1.04)}
-.art-card .art-name{
-  position:absolute;bottom:0;left:0;right:0;padding:.9rem 1rem;
-  font-size:.82rem;font-weight:600;color:var(--text);
-  background:linear-gradient(180deg,transparent,rgba(5,5,8,.85));
-  opacity:0;transform:translateY(6px);transition:all .3s var(--ease);
+.art-card:hover .img-wrap img{transform:scale(1.05)}
+.art-card .art-label{
+  position:absolute;bottom:0;left:0;right:0;padding:.8rem 1rem;
+  background:linear-gradient(180deg,transparent,rgba(3,5,10,.9));
+  font-size:.75rem;font-weight:600;opacity:0;transform:translateY(6px);
+  transition:all .3s var(--ease);
 }
-.art-card:hover .art-name{opacity:1;transform:translateY(0)}
+.art-card:hover .art-label{opacity:1;transform:translateY(0)}
 
-/* ===== Horizontal Scroll ===== */
-.h-scroll-wrap{
-  margin:0 -2.5rem;padding:0 2.5rem;position:relative;
-}
+/* ===== Horizontal ===== */
+.h-scroll-wrap{margin:0 -2.5rem;padding:0 2.5rem;position:relative}
 .h-scroll{
   display:flex;gap:1rem;overflow-x:auto;padding:.3rem 0 1.5rem;
   scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
@@ -130,59 +177,64 @@ nav.on{background:rgba(5,5,8,.88);backdrop-filter:blur(20px);border-bottom:1px s
   background:var(--surface);border:1px solid var(--border);
   transition:all .35s var(--ease);cursor:pointer;
 }
-.hs-card:hover{border-color:var(--border-hover)}
+.hs-card:hover{border-color:var(--border-glow);box-shadow:0 0 30px rgba(56,189,248,.06)}
 .hs-card .hs-img{aspect-ratio:16/10;overflow:hidden}
 .hs-card .hs-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .hs-card:hover .hs-img img{transform:scale(1.03)}
 .hs-card .hs-body{padding:1rem 1.1rem}
-.hs-card .hs-tag{
-  font-size:.62rem;font-weight:600;letter-spacing:.12em;color:var(--accent);
-  margin-bottom:.3rem;
-}
-.hs-card .hs-body h4{font-size:.9rem;font-weight:700}
+.hs-card .hs-tag{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:var(--cyan)}
+.hs-card .hs-body h4{font-size:.88rem;font-weight:700;margin-top:2px}
 .hs-nav{
   position:absolute;top:50%;transform:translateY(-50%);z-index:3;
-  width:36px;height:36px;border-radius:50%;background:rgba(10,8,20,.9);
-  border:1px solid var(--border);color:var(--dim);font-size:1rem;
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(10,20,40,.9);border:1px solid var(--border);
+  color:var(--dim);font-size:.9rem;
   display:flex;align-items:center;justify-content:center;
-  cursor:pointer;transition:all .25s;backdrop-filter:blur(8px);
+  cursor:pointer;transition:all .25s;
 }
-.hs-nav:hover{color:var(--text);border-color:var(--border-hover)}
-.hs-nav.prev{left:6px}
-.hs-nav.next{right:6px}
-@media(max-width:768px){.hs-nav{display:none}.hs-card{flex:0 0 270px}}
+.hs-nav:hover{color:var(--cyan);border-color:var(--border-glow)}
+.hs-nav.prev{left:6px}.hs-nav.next{right:6px}
+@media(max-width:768px){.hs-nav{display:none}.hs-card{flex:0 0 260px}}
 
-/* ===== Video Grid ===== */
+/* ===== Vid Grid ===== */
 .vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.2rem}
 .vid-card{
   border-radius:var(--radius);overflow:hidden;background:var(--surface);
   border:1px solid var(--border);transition:all .35s var(--ease);
 }
-.vid-card:hover{border-color:var(--border-hover)}
-.vid-card .vid-thumb{aspect-ratio:16/9;overflow:hidden;position:relative;background:var(--faint)}
+.vid-card:hover{border-color:var(--border-glow)}
+.vid-card .vid-thumb{aspect-ratio:16/9;overflow:hidden;position:relative}
 .vid-card .vid-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .vid-card:hover .vid-thumb img{transform:scale(1.03)}
 .vid-card .vid-thumb .play{
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  background:rgba(5,5,8,.25);opacity:0;transition:opacity .3s;
+  background:rgba(0,0,0,.2);opacity:0;transition:opacity .3s;
 }
 .vid-card:hover .vid-thumb .play{opacity:1}
 .vid-card .vid-body{padding:1.2rem}
-.vid-card .vid-tag{font-size:.64rem;font-weight:600;letter-spacing:.1em;color:var(--accent);margin-bottom:.25rem}
-.vid-card .vid-body h3{font-size:1rem;font-weight:700;margin-bottom:4px}
-.vid-card .vid-body p{font-size:.78rem;color:var(--dim);line-height:1.6}
+.vid-card .vid-tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--cyan)}
+.vid-card .vid-body h3{font-size:1rem;font-weight:700;margin:.2rem 0 4px}
+.vid-card .vid-body p{font-size:.76rem;color:var(--dim)}
 
 /* ===== Skills ===== */
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.8rem}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.8rem}
 .skill-tile{
   padding:1.5rem;border-radius:var(--radius);
   background:var(--surface);border:1px solid var(--border);
-  transition:all .35s var(--ease);
+  transition:all .35s var(--ease);position:relative;overflow:hidden;
 }
-.skill-tile:hover{border-color:var(--border-hover)}
-.skill-tile .st-icon{font-size:1.6rem;margin-bottom:.8rem}
-.skill-tile .st-name{font-weight:700;font-size:.92rem;margin-bottom:.4rem}
-.skill-tile .st-desc{font-size:.75rem;color:var(--dim)}
+.skill-tile::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  opacity:0;transition:opacity .35s;
+}
+.skill-tile:hover{border-color:var(--border-glow)}
+.skill-tile:hover::before{opacity:.6}
+.skill-tile .st-icon{font-size:1.5rem;margin-bottom:.8rem}
+.skill-tile .st-name{font-weight:700;font-size:.9rem;margin-bottom:.3rem}
+.skill-tile .st-bar{height:2px;background:var(--faint);margin-top:.8rem;border-radius:1px;overflow:hidden}
+.skill-tile .st-bar .fill{height:100%;border-radius:1px;background:linear-gradient(90deg,var(--cyan),var(--purple));width:0;transition:width 1.6s var(--ease)}
+.skill-tile .st-desc{font-size:.73rem;color:var(--dim)}
 
 /* ===== Footer ===== */
 footer{
@@ -191,54 +243,75 @@ footer{
 }
 footer .ft-text{color:var(--dim);font-size:.85rem;line-height:2}
 footer .ft-links{display:flex;gap:2rem;justify-content:center;margin:1.2rem 0}
-footer .ft-links a{color:var(--dim);text-decoration:none;font-size:.8rem;transition:color .25s}
-footer .ft-links a:hover{color:var(--text)}
+footer .ft-links a{color:var(--dim);text-decoration:none;font-size:.78rem;transition:color .25s}
+footer .ft-links a:hover{color:var(--cyan)}
 footer .ft-note{font-size:.68rem;color:var(--faint);margin-top:.8rem}
 
 /* ===== Lightbox ===== */
-.lb{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.96);flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.lb{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.97);flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
 .lb.on{display:flex}
-.lb img{max-width:90vw;max-height:82vh;border-radius:4px;box-shadow:0 20px 80px rgba(0,0,0,.8)}
-.lb .lb-count{position:absolute;top:2rem;left:50%;transform:translateX(-50%);font-size:.75rem;color:var(--dim);letter-spacing:.1em}
-.lb .lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:1.8rem;color:var(--text);opacity:.25;cursor:pointer;padding:1.5rem 1rem;transition:opacity .3s;user-select:none;z-index:2}
-.lb .lb-nav:hover{opacity:.7}
-.lb .lb-prev{left:.5rem}
-.lb .lb-next{right:.5rem}
+.lb img{max-width:90vw;max-height:82vh;border-radius:4px}
+.lb .lb-count{position:absolute;top:2rem;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.72rem;color:var(--dim);letter-spacing:.1em}
+.lb .lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:1.6rem;color:var(--text);opacity:.2;cursor:pointer;padding:1.5rem 1rem;transition:opacity .3s;user-select:none;z-index:2}
+.lb .lb-nav:hover{opacity:.6}
+.lb .lb-prev{left:.5rem}.lb .lb-next{right:.5rem}
 
-/* Reveal animation */
 .reveal{opacity:0;transform:translateY(30px);transition:all .7s var(--ease)}
 .reveal.in{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  nav{padding:.8rem 1.2rem}
+  .links{gap:1.4rem}
+  .hero{padding:5rem 1.2rem 3rem;min-height:auto}
+  .hero-indicators{gap:2rem}
+  .sec{padding:3.5rem 1.2rem}
+  .sec-hd h2{font-size:1.6rem}
+}
 </style>
 </head>
 <body>
 
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+
 <nav id="nav">
-  <div class="logo">王奕</div>
+  <div class="logo">WY<span>.ai</span></div>
   <div class="links">
-    <a href="#works">作品</a>
-    <a href="#game">游戏素材</a>
-    <a href="#video">视频</a>
-    <a href="#about">关于</a>
+    <a href="#works">WORKS</a>
+    <a href="#game">ASSETS</a>
+    <a href="#video">VIDEO</a>
+    <a href="#about">ABOUT</a>
   </div>
 </nav>
 
 <!-- ===== Hero ===== -->
 <section class="hero">
-  <div class="hero-grid">
-    <div class="hero-text">
-      <h1>以<span class="hi">AI</span>重塑<br>视觉表达的边界</h1>
-      <p class="role">
-        <b>AI 视觉设计师</b> · 专注二次元角色与游戏素材<br>
-        Stable Diffusion · 角色设计 · 游戏 UI
-      </p>
-      <div class="hero-stats">
-        <div class="stat"><div class="n">150+</div><div class="l">万播放</div></div>
-        <div class="stat"><div class="n">30+</div><div class="l">个角色</div></div>
-        <div class="stat"><div class="n">3年</div><div class="l">创作经验</div></div>
+  <div class="hero-inner">
+    <div class="hero-chip"><span class="dot"></span> AI VISUAL DESIGNER</div>
+    <h1>
+      用<span class="gradient">智能</span>驱动<br>视觉创作的<span class="gradient">下一帧</span>
+    </h1>
+    <div class="hero-indicators">
+      <div class="ind">
+        <span class="val">152</span><span class="unit">万</span>
+        <span class="lbl">B站播放量</span>
+      </div>
+      <div class="ind">
+        <span class="val">30</span><span class="unit">+</span>
+        <span class="lbl">AI 角色设计</span>
+      </div>
+      <div class="ind">
+        <span class="val">3</span><span class="unit">年</span>
+        <span class="lbl">创作经验</span>
       </div>
     </div>
-    <div class="hero-visual">
-      <img src="assets/art/初华.png" alt="初华" loading="eager">
+    <div class="hero-tags">
+      <span class="hl">Stable Diffusion</span>
+      <span>ControlNet</span>
+      <span>LoRA</span>
+      <span class="hl">Premiere Pro</span>
+      <span>After Effects</span>
+      <span>Photoshop</span>
     </div>
   </div>
 </section>
@@ -247,7 +320,7 @@ footer .ft-note{font-size:.68rem;color:var(--faint);margin-top:.8rem}
 <section class="sec" id="works">
   <div class="sec-inner reveal">
     <div class="sec-hd">
-      <div class="sec-label">Works</div>
+      <div class="sec-label">// GALLERY</div>
       <h2>角色设计</h2>
       <p class="sub">Stable Diffusion 驱动的二次元角色创作 — Fate、BanG Dream!、原创系列</p>
     </div>
@@ -255,11 +328,11 @@ footer .ft-note{font-size:.68rem;color:var(--faint);margin-top:.8rem}
   </div>
 </section>
 
-<!-- ===== Game Assets ===== -->
+<!-- ===== Game ===== -->
 <section class="sec" id="game">
   <div class="sec-inner reveal">
     <div class="sec-hd">
-      <div class="sec-label">Game Assets</div>
+      <div class="sec-label">// GAME ASSETS</div>
       <h2>游戏素材</h2>
       <p class="sub">AI 生成的统一风格角色立绘、UI 界面、加载画面</p>
     </div>
@@ -275,7 +348,7 @@ footer .ft-note{font-size:.68rem;color:var(--faint);margin-top:.8rem}
 <section class="sec" id="video">
   <div class="sec-inner reveal">
     <div class="sec-hd">
-      <div class="sec-label">Video</div>
+      <div class="sec-label">// VIDEO</div>
       <h2>视频创作</h2>
       <p class="sub">AI 生成 + 后期剪辑的全流程视频作品</p>
     </div>
@@ -287,29 +360,29 @@ footer .ft-note{font-size:.68rem;color:var(--faint);margin-top:.8rem}
 <section class="sec" id="about">
   <div class="sec-inner reveal">
     <div class="sec-hd">
-      <div class="sec-label">About</div>
-      <h2>关于我</h2>
-      <p class="sub">工具栈 & 技能方向</p>
+      <div class="sec-label">// STACK</div>
+      <h2>技术栈</h2>
+      <p class="sub">覆盖 AI 绘画 · 后期 · 游戏素材的全链路创作能力</p>
     </div>
     <div class="skills-grid" id="skillsGrid">
-      <div class="skill-tile"><div class="st-icon">🎨</div><div class="st-name">Stable Diffusion</div><div class="st-desc">ControlNet · LoRA · img2img，角色一致性生成</div></div>
-      <div class="skill-tile"><div class="st-icon">🎬</div><div class="st-name">Premiere Pro</div><div class="st-desc">剪辑、节奏、转场，3 年实战</div></div>
-      <div class="skill-tile"><div class="st-icon">✨</div><div class="st-name">After Effects</div><div class="st-desc">动态图形、特效合成</div></div>
-      <div class="skill-tile"><div class="st-icon">🎮</div><div class="st-name">游戏素材制作</div><div class="st-desc">角色立绘 · UI · 加载界面全流程</div></div>
-      <div class="skill-tile"><div class="st-icon">🎵</div><div class="st-name">MAD / AMV</div><div class="st-desc">B站 152 万播放，音画同步</div></div>
-      <div class="skill-tile"><div class="st-icon">📸</div><div class="st-name">Photoshop</div><div class="st-desc">精修、合成、纹理加工</div></div>
+      <div class="skill-tile" data-fill="92"><div class="st-icon">🎨</div><div class="st-name">Stable Diffusion</div><div class="st-desc">ControlNet · LoRA · img2img · 角色一致性</div><div class="st-bar"><div class="fill"></div></div></div>
+      <div class="skill-tile" data-fill="88"><div class="st-icon">🎬</div><div class="st-name">Premiere Pro</div><div class="st-desc">剪辑 · 节奏 · 转场 · 3年实战</div><div class="st-bar"><div class="fill"></div></div></div>
+      <div class="skill-tile" data-fill="78"><div class="st-icon">✨</div><div class="st-name">After Effects</div><div class="st-desc">动态图形 · 特效合成</div><div class="st-bar"><div class="fill"></div></div></div>
+      <div class="skill-tile" data-fill="85"><div class="st-icon">🎮</div><div class="st-name">游戏素材制作</div><div class="st-desc">立绘 · UI · 加载界面 · 全流程</div><div class="st-bar"><div class="fill"></div></div></div>
+      <div class="skill-tile" data-fill="90"><div class="st-icon">🎵</div><div class="st-name">MAD / AMV</div><div class="st-desc">B站 152 万播放 · 音画同步</div><div class="st-bar"><div class="fill"></div></div></div>
+      <div class="skill-tile" data-fill="80"><div class="st-icon">📸</div><div class="st-name">Photoshop</div><div class="st-desc">精修 · 合成 · 纹理加工</div><div class="st-bar"><div class="fill"></div></div></div>
     </div>
   </div>
 </section>
 
 <footer>
-  <p class="ft-text"><b>王奕</b> · AI 视觉设计师<br>合作/联系欢迎来扰</p>
+  <p class="ft-text"><b>王奕</b> · AI 视觉设计师</p>
   <div class="ft-links">
     <a href="https://space.bilibili.com/" target="_blank" rel="noopener">Bilibili</a>
     <a href="#">小红书</a>
     <a href="mailto:wangyi@example.com">Email</a>
   </div>
-  <p class="ft-note">© 2026 WANG YI</p>
+  <p class="ft-note">© 2026 WANG YI · AI-POWERED CREATIVITY</p>
 </footer>
 
 <!-- Lightbox -->
@@ -325,40 +398,51 @@ footer .ft-note{font-size:.68rem;color:var(--faint);margin-top:.8rem}
 const nav=document.getElementById('nav');
 addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>40));
 
-// Reveal
+// Reveal observer
 const ro=new IntersectionObserver(es=>{
   es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})
 },{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
 
+// Skill bars
+const sbObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const fill=e.target.querySelector('.fill');
+      if(fill)fill.style.width=e.target.dataset.fill+'%';
+    }
+  });
+},{threshold:.6});
+document.querySelectorAll('.skill-tile').forEach(el=>sbObs.observe(el));
+
 // ===== Data =====
 const artworks=[
-  {file:'初华.png',name:'初华',cat:'BanG Dream! / Ave Mujica'},
-  {file:'喵梦.png',name:'喵梦',cat:'BanG Dream! / Ave Mujica'},
-  {file:'海铃.png',name:'海铃',cat:'BanG Dream! / Ave Mujica'},
-  {file:'西格莉卡.png',name:'西格莉卡',cat:'原创'},
-  {file:'千咲.png',name:'千咲',cat:'原创'},
-  {file:'Altria.png',name:'Altria',cat:'Fate'},
-  {file:'Altria2.png',name:'Altria II',cat:'Fate'},
-  {file:'astolf.png',name:'Astolfo',cat:'Fate'},
-  {file:'M2ortis.png',name:'Mortis II',cat:'BanG Dream!'},
-  {file:'Mordred.png',name:'Mordred',cat:'Fate'},
-  {file:'Mortis.png',name:'Mortis',cat:'BanG Dream!'},
-  {file:'saber2.png',name:'Saber II',cat:'Fate'},
-  {file:'初音未来.png',name:'初音未来',cat:'Vocaloid'},
-  {file:'m7zgxpxQiCyl9VQhwbHsK.png',name:'Concept',cat:'原创'},
+  {file:'初华.png',name:'初华'},
+  {file:'喵梦.png',name:'喵梦'},
+  {file:'海铃.png',name:'海铃'},
+  {file:'西格莉卡.png',name:'西格莉卡'},
+  {file:'千咲.png',name:'千咲'},
+  {file:'Altria.png',name:'Altria'},
+  {file:'Altria2.png',name:'Altria II'},
+  {file:'astolf.png',name:'Astolfo'},
+  {file:'M2ortis.png',name:'Mortis II'},
+  {file:'Mordred.png',name:'Mordred'},
+  {file:'Mortis.png',name:'Mortis'},
+  {file:'saber2.png',name:'Saber II'},
+  {file:'初音未来.png',name:'初音未来'},
+  {file:'m7zgxpxQiCyl9VQhwbHsK.png',name:'Concept Art'},
 ];
 const gameAssets=[
-  {file:'game/material1.png',name:'角色素材 01',cat:'立绘'},
-  {file:'game/material2.png',name:'角色素材 02',cat:'立绘'},
-  {file:'game/loading.png',name:'加载界面',cat:'UI 设计'},
-  {file:'game/chars/1878075c-ab39-4d29-bd3d-f43cc00ccdce.png',name:'角色 01',cat:'立绘'},
-  {file:'game/chars/afe096e2-bf6b-4ef8-8e2f-97be9ea56939.png',name:'角色 02',cat:'立绘'},
-  {file:'game/chars/b89cdae6-39fc-48bf-aba7-6926b0617eb2.png',name:'角色 03',cat:'立绘'},
-  {file:'game/chars/b93b584b-31e8-4acd-b42e-6533c1590cb6.png',name:'角色 04',cat:'立绘'},
-  {file:'game/chars/be6f620d-e837-4d74-a5c7-e85934770a8c.png',name:'角色 05',cat:'立绘'},
-  {file:'game/chars/c45c62e4-1f42-49b9-9fda-01a00478e8c9.png',name:'角色 06',cat:'立绘'},
-  {file:'game/chars/d2b32f2b-703c-46be-b9c9-5acef98338f6.png',name:'角色 07',cat:'立绘'},
+  {file:'game/material1.png',name:'角色素材 01',cat:'CHARACTER'},
+  {file:'game/material2.png',name:'角色素材 02',cat:'CHARACTER'},
+  {file:'game/loading.png',name:'加载界面设计',cat:'UI DESIGN'},
+  {file:'game/chars/1878075c-ab39-4d29-bd3d-f43cc00ccdce.png',name:'角色立绘 01',cat:'CHARACTER'},
+  {file:'game/chars/afe096e2-bf6b-4ef8-8e2f-97be9ea56939.png',name:'角色立绘 02',cat:'CHARACTER'},
+  {file:'game/chars/b89cdae6-39fc-48bf-aba7-6926b0617eb2.png',name:'角色立绘 03',cat:'CHARACTER'},
+  {file:'game/chars/b93b584b-31e8-4acd-b42e-6533c1590cb6.png',name:'角色立绘 04',cat:'CHARACTER'},
+  {file:'game/chars/be6f620d-e837-4d74-a5c7-e85934770a8c.png',name:'角色立绘 05',cat:'CHARACTER'},
+  {file:'game/chars/c45c62e4-1f42-49b9-9fda-01a00478e8c9.png',name:'角色立绘 06',cat:'CHARACTER'},
+  {file:'game/chars/d2b32f2b-703c-46be-b9c9-5acef98338f6.png',name:'角色立绘 07',cat:'CHARACTER'},
 ];
 
 // Gallery
@@ -366,41 +450,38 @@ const gGrid=document.getElementById('galleryGrid');
 artworks.forEach((a,i)=>{
   const el=document.createElement('div');
   el.className='art-card';
-  el.style.transitionDelay=`${i*50}ms`;
-  el.innerHTML=`<div class="img-wrap"><img src="assets/art/${a.file}" alt="${a.name}" loading="lazy"></div><div class="art-name">${a.name}</div>`;
+  el.style.transitionDelay=`${i*40}ms`;
+  el.innerHTML=`<div class="img-wrap"><img src="assets/art/${a.file}" alt="${a.name}" loading="lazy"></div><div class="art-label">${a.name}</div>`;
   el.addEventListener('click',()=>openLB(i));
-  gGrid.appendChild(el);
-  ro.observe(el);
+  gGrid.appendChild(el);ro.observe(el);
 });
 
-// Game horizontal scroll
+// Game scroll
 const hScroll=document.getElementById('hScroll');
 gameAssets.forEach((a,i)=>{
   const el=document.createElement('div');
   el.className='hs-card';
-  el.style.transitionDelay=`${i*60}ms`;
+  el.style.transitionDelay=`${i*50}ms`;
   el.innerHTML=`<div class="hs-img"><img src="assets/${a.file}" alt="${a.name}" loading="lazy"></div><div class="hs-body"><div class="hs-tag">${a.cat}</div><h4>${a.name}</h4></div>`;
   el.addEventListener('click',()=>openLB(artworks.length+i));
-  hScroll.appendChild(el);
-  ro.observe(el);
+  hScroll.appendChild(el);ro.observe(el);
 });
 document.getElementById('hsPrev').addEventListener('click',()=>hScroll.scrollBy({left:-360,behavior:'smooth'}));
 document.getElementById('hsNext').addEventListener('click',()=>hScroll.scrollBy({left:360,behavior:'smooth'}));
 
 // Videos
-const videos=[
-  {thumb:'assets/videos/chunlan-cover.jpg',tag:'AI 动画',title:'黑木智子 · 春岚',desc:'全 AI 生成角色动画'},
-  {thumb:'assets/videos/xiangzi-cover.jpg',tag:'AI 创意',title:'庭中协奏 · 丰川祥子',desc:'BanG Dream! 后室主题'},
-  {thumb:'assets/videos/guitar-data.png',tag:'创意剪辑',title:'那个带走我吉他的女孩',desc:'叙事型创意短片'},
+const vids=[
+  {thumb:'assets/videos/chunlan-cover.jpg',tag:'AI ANIMATION',title:'黑木智子 · 春岚',desc:'全 AI 生成角色动画'},
+  {thumb:'assets/videos/xiangzi-cover.jpg',tag:'AI CREATIVE',title:'庭中协奏 · 丰川祥子',desc:'BanG Dream! 后室主题'},
+  {thumb:'assets/videos/guitar-data.png',tag:'CREATIVE EDIT',title:'那个带走我吉他的女孩',desc:'叙事型创意短片'},
 ];
 const vidGrid=document.getElementById('vidGrid');
-videos.forEach((v,i)=>{
+vids.forEach((v,i)=>{
   const el=document.createElement('div');
   el.className='vid-card';
-  el.style.transitionDelay=`${i*80}ms`;
-  el.innerHTML=`<div class="vid-thumb"><img src="${v.thumb}" alt="${v.title}" loading="lazy"><div class="play"><svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="19" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><polygon points="16,12 16,30 30,21" fill="#fff"/></svg></div></div><div class="vid-body"><div class="vid-tag">${v.tag}</div><h3>${v.title}</h3><p>${v.desc}</p></div>`;
-  vidGrid.appendChild(el);
-  ro.observe(el);
+  el.style.transitionDelay=`${i*70}ms`;
+  el.innerHTML=`<div class="vid-thumb"><img src="${v.thumb}" alt="${v.title}" loading="lazy"><div class="play"><svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="19" fill="none" stroke="rgba(56,189,248,.5)" stroke-width="1.2"/><polygon points="16,12 16,30 30,21" fill="#38bdf8"/></svg></div></div><div class="vid-body"><div class="vid-tag">${v.tag}</div><h3>${v.title}</h3><p>${v.desc}</p></div>`;
+  vidGrid.appendChild(el);ro.observe(el);
 });
 
 // Lightbox
