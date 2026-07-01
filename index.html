@@ -3,352 +3,390 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WY Portfolio — AI 创意剪辑 &amp; 视觉设计</title>
+<title>WY · Portfolio</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: #0a0a0f;
-    color: #e0e0e0;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: #0a0a0f; }
-  ::-webkit-scrollbar-thumb { background: #222; border-radius: 3px; }
+:root{--bg:#06080d;--card:#0d1018;--border:#1a1d28;--text:#c8ccd6;--dim:#5c6170;--purple:#8b5cf6;--pink:#ec4899;--cyan:#06b6d4;--gold:#f59e0b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#1a1d28 #06080d}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
 
-  /* Hero */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 2rem;
-    position: relative;
-    background: radial-gradient(ellipse at 50% 30%, #1a1040 0%, #0a0a0f 70%);
-  }
-  .hero::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3C/filter%3E%3Crect w='100%25' h='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-  }
-  .hero-content { position: relative; z-index: 1; }
-  .hero .tag {
-    display: inline-block; font-size: 0.9rem; letter-spacing: 3px;
-    color: #00d4ff; text-transform: uppercase; margin-bottom: 1.5rem;
-    padding: 6px 20px; border: 1px solid rgba(0,212,255,0.3); border-radius: 50px;
-  }
-  .hero h1 {
-    font-size: clamp(3rem, 8vw, 6rem);
-    font-weight: 900; letter-spacing: -2px;
-    background: linear-gradient(135deg, #fff 0%, #c0c0ff 40%, #00d4ff 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text; margin-bottom: 1rem;
-  }
-  .hero .subtitle {
-    font-size: 1.2rem; color: #888; max-width: 500px; margin: 0 auto 2rem;
-  }
-  .hero .skill-tags {
-    display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center;
-  }
-  .skill-tag {
-    padding: 6px 16px; background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08); border-radius: 6px;
-    font-size: 0.85rem; color: #aaa; backdrop-filter: blur(10px);
-    transition: all 0.3s;
-  }
-  .skill-tag:hover { border-color: #00d4ff; color: #00d4ff; }
+/* Canvas */
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
 
-  /* Section */
-  .section {
-    max-width: 1200px; margin: 0 auto; padding: 6rem 2rem;
-  }
-  .section-header {
-    text-align: center; margin-bottom: 4rem;
-  }
-  .section-header h2 {
-    font-size: 2.5rem; font-weight: 800; letter-spacing: -1px;
-    margin-bottom: 0.5rem;
-  }
-  .section-header .line {
-    width: 60px; height: 3px; background: linear-gradient(90deg, #00d4ff, #7c3aed);
-    margin: 1rem auto; border-radius: 2px;
-  }
-  .section-header p { color: #777; font-size: 0.95rem; }
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;transition:background .4s,backdrop-filter .4s}
+nav.scrolled{background:rgba(6,8,13,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+nav .logo{font-weight:800;font-size:1.3rem;letter-spacing:-0.5px;color:#fff}
+nav .links{display:flex;gap:2rem}
+nav .links a{color:var(--dim);text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:.5px;transition:color .3s}
+nav .links a:hover{color:#fff}
 
-  /* Art Gallery */
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 1.2rem;
-  }
-  .art-card {
-    position: relative; border-radius: 12px; overflow: hidden;
-    background: #111; aspect-ratio: 3/4;
-    cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;
-  }
-  .art-card:hover {
-    transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,212,255,0.15);
-  }
-  .art-card img {
-    width: 100%; height: 100%; object-fit: cover;
-    transition: transform 0.5s;
-  }
-  .art-card:hover img { transform: scale(1.05); }
-  .art-card .label {
-    position: absolute; bottom: 0; left: 0; right: 0;
-    padding: 1.5rem 1rem 1rem;
-    background: linear-gradient(transparent, rgba(0,0,0,0.85));
-    font-size: 0.95rem; font-weight: 600; opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .art-card:hover .label { opacity: 1; }
+/* Hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2rem;position:relative;z-index:1}
+.hero .avatar{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin-bottom:2rem;box-shadow:0 0 60px rgba(139,92,246,.25)}
+.hero .greeting{font-size:.85rem;color:var(--dim);letter-spacing:4px;text-transform:uppercase;margin-bottom:1rem}
+.hero h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem;letter-spacing:-2px}
+.hero h1 .hl{background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .desc{font-size:1.1rem;color:var(--dim);max-width:520px;margin-bottom:2.5rem;line-height:1.8}
+.hero .stats-row{display:flex;gap:3rem;margin-bottom:2.5rem}
+.hero .stat{text-align:center}
+.hero .stat .num{font-size:1.8rem;font-weight:800;color:#fff}
+.hero .stat .label{font-size:.75rem;color:var(--dim);margin-top:2px;letter-spacing:1px}
+.hero .quick-tags{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.quick-tag{padding:5px 14px;border:1px solid var(--border);border-radius:50px;font-size:.78rem;color:var(--dim);transition:all .3s;cursor:default}
+.quick-tag:hover{border-color:var(--purple);color:var(--purple);background:rgba(139,92,246,.06)}
+.scroll-hint{position:absolute;bottom:2rem;animation:bounce 2s infinite;color:var(--dim);font-size:.8rem;letter-spacing:2px}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 
-  /* Video Cards */
-  .video-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 2rem;
-  }
-  .video-card {
-    background: rgba(255,255,255,0.02);
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 16px; overflow: hidden;
-    transition: all 0.3s;
-  }
-  .video-card:hover {
-    border-color: rgba(0,212,255,0.3);
-    transform: translateY(-4px);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-  }
-  .video-thumb {
-    width: 100%; aspect-ratio: 16/9; object-fit: cover;
-    background: #111; display: block;
-  }
-  .video-card .meta {
-    padding: 1.2rem 1.5rem;
-  }
-  .video-card .meta h3 {
-    font-size: 1.1rem; margin-bottom: 0.3rem; font-weight: 700;
-  }
-  .video-card .meta .role {
-    font-size: 0.8rem; color: #00d4ff; letter-spacing: 1px; text-transform: uppercase;
-  }
-  .video-card .meta p { font-size: 0.85rem; color: #777; margin-top: 0.5rem; }
+/* Sections */
+.sec{padding:6rem 2rem;position:relative;z-index:1}
+.sec-inner{max-width:1100px;margin:0 auto}
+.sec-hd{text-align:center;margin-bottom:4rem}
+.sec-hd .label{display:inline-block;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--purple);margin-bottom:.8rem;padding:4px 12px;background:rgba(139,92,246,.08);border-radius:3px}
+.sec-hd h2{font-size:2.2rem;font-weight:800;letter-spacing:-1px;margin-bottom:.5rem}
+.sec-hd .sub{color:var(--dim);font-size:.9rem}
 
-  /* Editing Clips */
-  .clip-card {
-    background: rgba(255,255,255,0.02);
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 16px; padding: 2rem;
-    transition: all 0.3s;
-  }
-  .clip-card:hover {
-    border-color: rgba(124,58,237,0.4);
-    transform: translateY(-2px);
-  }
-  .clip-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
-  .clip-card .tools {
-    display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem;
-  }
-  .clip-card .tool {
-    padding: 3px 10px; background: rgba(124,58,237,0.12);
-    border-radius: 4px; font-size: 0.75rem; color: #b794f4;
-  }
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.g-card{position:relative;border-radius:10px;overflow:hidden;background:var(--card);aspect-ratio:3/4;cursor:pointer;transition:transform .35s cubic-bezier(.25,.8,.25,1.2),box-shadow .35s;opacity:0;transform:translateY(30px)}
+.g-card.visible{opacity:1;transform:translateY(0)}
+.g-card:hover{z-index:2;transform:translateY(-6px) scale(1.02);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.g-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.g-card:hover img{transform:scale(1.08)}
+.g-card .g-name{position:absolute;bottom:0;left:0;right:0;padding:2rem 1rem 1rem;background:linear-gradient(transparent,rgba(0,0,0,.9));font-size:.85rem;font-weight:600;opacity:0;transition:opacity .3s}
+.g-card:hover .g-name{opacity:1}
 
-  /* Lightbox */
-  .lightbox {
-    display: none; position: fixed; inset: 0; z-index: 1000;
-    background: rgba(0,0,0,0.95); justify-content: center; align-items: center;
-    cursor: pointer;
-  }
-  .lightbox.active { display: flex; }
-  .lightbox img { max-width: 90vw; max-height: 90vh; border-radius: 8px; }
+/* Video section */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.v-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .35s;opacity:0;transform:translateY(30px)}
+.v-card.visible{opacity:1;transform:translateY(0)}
+.v-card:hover{border-color:rgba(139,92,246,.35);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.v-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--card);display:block;transition:transform .5s}
+.v-card:hover .v-thumb{transform:scale(1.03)}
+.v-body{padding:1.2rem 1.3rem}
+.v-body .v-tag{display:inline-block;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--purple);margin-bottom:.4rem}
+.v-body h3{font-size:1.05rem;font-weight:700;margin-bottom:.3rem;line-height:1.4}
+.v-body p{font-size:.82rem;color:var(--dim);line-height:1.6}
+.v-body .v-meta{display:flex;gap:1rem;margin-top:.8rem;font-size:.75rem;color:var(--dim)}
+.v-body .v-meta span{display:flex;align-items:center;gap:4px}
 
-  /* Footer */
-  footer {
-    text-align: center; padding: 4rem 2rem;
-    border-top: 1px solid rgba(255,255,255,0.05);
-    color: #555; font-size: 0.85rem;
-  }
-  footer .contact {
-    margin-top: 1rem; display: flex; gap: 1.5rem; justify-content: center;
-  }
-  footer .contact a {
-    color: #888; text-decoration: none; transition: color 0.3s;
-  }
-  footer .contact a:hover { color: #00d4ff; }
+/* Clip cards */
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.clip{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:all .3s;opacity:0;transform:translateY(30px)}
+.clip.visible{opacity:1;transform:translateY(0)}
+.clip:hover{border-color:var(--pink);transform:translateY(-2px)}
+.clip .clip-no{font-size:2.5rem;font-weight:900;color:rgba(139,92,246,.08);line-height:1;margin-bottom:.5rem}
+.clip h4{font-size:.95rem;margin-bottom:.3rem}
+.clip .clip-tools{margin-top:.7rem;display:flex;flex-wrap:wrap;gap:4px}
+.clip .tool{padding:2px 8px;background:rgba(236,72,153,.1);border-radius:3px;font-size:.7rem;color:var(--pink)}
 
-  @media (max-width: 768px) {
-    .section { padding: 3rem 1rem; }
-    .section-header h2 { font-size: 1.8rem; }
-    .gallery { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
-    .video-grid { grid-template-columns: 1fr; }
-  }
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem}
+.about-card h3{font-size:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.about-card .skill-bars{margin-top:1rem}
+.sb{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem}
+.sb .sb-name{width:100px;font-size:.8rem;color:var(--dim);text-align:right;flex-shrink:0}
+.sb .sb-bar{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.sb .sb-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--purple),var(--pink));transition:width 1.5s ease}
+
+/* Footer */
+footer{text-align:center;padding:4rem 2rem;border-top:1px solid var(--border);position:relative;z-index:1}
+footer p{color:var(--dim);font-size:.8rem}
+footer .f-links{display:flex;gap:1.5rem;justify-content:center;margin:1.5rem 0}
+footer .f-links a{color:var(--dim);text-decoration:none;font-size:.85rem;transition:color .3s}
+footer .f-links a:hover{color:#fff}
+
+/* Lightbox */
+.lb{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.96);flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.lb.active{display:flex}
+.lb img{max-width:92vw;max-height:85vh;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb .lb-counter{position:absolute;top:1.5rem;left:50%;transform:translateX(-50%);font-size:.8rem;color:var(--dim);letter-spacing:2px}
+.lb .lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:2rem;color:#fff;opacity:.4;cursor:pointer;padding:1rem;transition:opacity .3s;user-select:none}
+.lb .lb-nav:hover{opacity:1}
+.lb .lb-prev{left:1rem}
+.lb .lb-next{right:1rem}
+
+/* Responsive */
+@media(max-width:768px){
+  nav{padding:1rem}
+  nav .links{gap:1rem}
+  .hero .stats-row{gap:1.5rem}
+  .hero .stat .num{font-size:1.4rem}
+  .sec{padding:3rem 1rem}
+  .about-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .vids{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 
+<canvas id="particles"></canvas>
+
+<nav id="nav">
+  <div class="logo">WY</div>
+  <div class="links">
+    <a href="#works">作品</a>
+    <a href="#video">视频</a>
+    <a href="#editing">剪辑</a>
+    <a href="#about">关于</a>
+  </div>
+</nav>
+
 <!-- Hero -->
 <section class="hero">
-  <div class="hero-content">
-    <span class="tag">AIGC · Creative Editing</span>
-    <h1>WY</h1>
-    <p class="subtitle">
-      AI 剪辑师 / 视觉创作者<br>
-      用 AI 重新定义影像叙事
-    </p>
-    <div class="skill-tags">
-      <span class="skill-tag">AI 视频生成</span>
-      <span class="skill-tag">Stable Diffusion</span>
-      <span class="skill-tag">AI 角色设计</span>
-      <span class="skill-tag">Premiere Pro</span>
-      <span class="skill-tag">After Effects</span>
-      <span class="skill-tag">二次元创作</span>
+  <div class="avatar">⚡</div>
+  <div class="greeting">AIGC Creative Editor</div>
+  <h1>你好，我是<span class="hl"> 王奕</span></h1>
+  <p class="desc">AI 创意剪辑师  ·  视觉内容创作者<br>专注用 AI 驱动影像叙事，探索二次元视觉表达的边界</p>
+  <div class="stats-row">
+    <div class="stat"><div class="num">152<span style="color:var(--gold)">万</span></div><div class="label">B站累计播放</div></div>
+    <div class="stat"><div class="num">3</div><div class="label">AI 视频作品</div></div>
+    <div class="stat"><div class="num">14</div><div class="label">角色设计</div></div>
+  </div>
+  <div class="quick-tags">
+    <span class="quick-tag">Stable Diffusion</span>
+    <span class="quick-tag">AI 视频生成</span>
+    <span class="quick-tag">Premiere Pro</span>
+    <span class="quick-tag">After Effects</span>
+    <span class="quick-tag">二次元创作</span>
+    <span class="quick-tag">MAD 剪辑</span>
+  </div>
+  <div class="scroll-hint" style="margin-top:4rem;">&#8595; SCROLL</div>
+</section>
+
+<!-- Works -->
+<section class="sec" id="works">
+  <div class="sec-inner">
+    <div class="sec-hd">
+      <div class="label">AI Artworks</div>
+      <h2>AI 绘画作品</h2>
+      <p class="sub">Stable Diffusion 辅助角色设计 · 14 幅精选 · 点击放大</p>
     </div>
+    <div class="gallery" id="gallery"></div>
   </div>
 </section>
 
-<!-- AI Art -->
-<section class="section" id="art">
-  <div class="section-header">
-    <h2>AI 绘画作品</h2>
-    <div class="line"></div>
-    <p>Stable Diffusion &amp; AI 辅助角色设计 · 14 幅精选</p>
-  </div>
-  <div class="gallery" id="artGallery"></div>
-</section>
-
-<!-- AI Video -->
-<section class="section" id="video" style="padding-top: 2rem;">
-  <div class="section-header">
-    <h2>AI 视频创作</h2>
-    <div class="line"></div>
-    <p>全流程 AI 驱动的创意短片</p>
-  </div>
-  <div class="video-grid">
-    <div class="video-card">
-      <a href="https://search.bilibili.com/all?keyword=春岚智子" target="_blank" rel="noopener">
-        <img class="video-thumb" src="assets/videos/chunlan-cover.jpg" alt="春岚智子" loading="lazy">
-      </a>
-      <div class="meta">
-        <span class="role">AI 动画短片</span>
-        <h3>春岚智子</h3>
-        <p>原创 AI 角色动画，从角色设计到成片全流程 AI 制作</p>
-      </div>
+<!-- Video -->
+<section class="sec" id="video">
+  <div class="sec-inner">
+    <div class="sec-hd">
+      <div class="label">AI Videos</div>
+      <h2>AI 视频创作</h2>
+      <p class="sub">从角色设计到成片，全流程 AI 驱动的创意短片</p>
     </div>
-    <div class="video-card">
-      <a href="https://search.bilibili.com/all?keyword=庭中协奏脑蚀丰川祥子" target="_blank" rel="noopener">
-        <img class="video-thumb" src="assets/videos/xiangzi-cover.jpg" alt="庭中协奏脑蚀丰川祥子" loading="lazy">
-      </a>
-      <div class="meta">
-        <span class="role">AI 创意短片</span>
-        <h3>庭中协奏脑蚀 · 丰川祥子</h3>
-        <p>后室题材 × BanG Dream! 同人创作，AI 视觉 + 节奏剪辑</p>
+    <div class="vids">
+      <div class="v-card">
+        <img class="v-thumb" src="assets/videos/chunlan-cover.jpg" alt="春岚智子" loading="lazy">
+        <div class="v-body">
+          <div class="v-tag">AI 动画短片</div>
+          <h3>春岚智子</h3>
+          <p>原创 AI 角色 · 全流程 AI 制作 · 角色动画叙事</p>
+          <div class="v-meta">
+            <span>🎬 原创角色</span>
+            <span>🤖 AI 全流程</span>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="video-card">
-      <a href="https://search.bilibili.com/all?keyword=那个女孩" target="_blank" rel="noopener">
-        <img class="video-thumb" src="assets/videos/guitar-data.png" alt="那个女孩" loading="lazy">
-      </a>
-      <div class="meta">
-        <span class="role">创意剪辑</span>
-        <h3>那个女孩带走了我的酷炫双头吉他</h3>
-        <p>叙事型创意剪辑，节奏与情绪驱动</p>
+      <div class="v-card">
+        <img class="v-thumb" src="assets/videos/xiangzi-cover.jpg" alt="庭中协奏" loading="lazy">
+        <div class="v-body">
+          <div class="v-tag">AI 创意短片</div>
+          <h3>庭中协奏脑蚀 · 丰川祥子</h3>
+          <p>后室题材 × BanG Dream! · AI 视觉合成 + 节奏剪辑</p>
+          <div class="v-meta">
+            <span>🎵 BanG Dream!</span>
+            <span>🎞 同人创作</span>
+          </div>
+        </div>
+      </div>
+      <div class="v-card">
+        <img class="v-thumb" src="assets/videos/guitar-data.png" alt="那个女孩" loading="lazy">
+        <div class="v-body">
+          <div class="v-tag">创意剪辑</div>
+          <h3>那个女孩带走了我的酷炫双头吉他</h3>
+          <p>叙事型创意剪辑 · 情绪驱动 · 节奏叙事</p>
+          <div class="v-meta">
+            <span>📖 叙事剪辑</span>
+            <span>🎸 音乐驱动</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- Editing -->
-<section class="section" id="editing" style="padding-top: 2rem;">
-  <div class="section-header">
-    <h2>剪辑作品</h2>
-    <div class="line"></div>
-    <p>游戏混剪 / MAD / 创意剪辑</p>
+<section class="sec" id="editing">
+  <div class="sec-inner">
+    <div class="sec-hd">
+      <div class="label">Editing</div>
+      <h2>剪辑作品</h2>
+      <p class="sub">MAD / 游戏混剪 / 创意剪辑 — 节奏、情绪、视觉冲击</p>
+    </div>
+    <div class="clips">
+      <div class="clip">
+        <div class="clip-no">01</div>
+        <h4>节奏向游戏混剪</h4>
+        <p style="color:var(--dim);font-size:.8rem">音画同步 · 高密度转场设计</p>
+        <div class="clip-tools"><span class="tool">Premiere Pro</span><span class="tool">AE</span><span class="tool">调色</span></div>
+      </div>
+      <div class="clip">
+        <div class="clip-no">02</div>
+        <h4>叙事型 MAD</h4>
+        <p style="color:var(--dim);font-size:.8rem">情绪递进 · 氛围营造</p>
+        <div class="clip-tools"><span class="tool">Premiere Pro</span><span class="tool">AI 辅助</span><span class="tool">音效</span></div>
+      </div>
+      <div class="clip">
+        <div class="clip-no">03</div>
+        <h4>卡点混剪</h4>
+        <p style="color:var(--dim);font-size:.8rem">快节奏 · 视觉冲击力</p>
+        <div class="clip-tools"><span class="tool">Premiere Pro</span><span class="tool">动态排版</span><span class="tool">特效</span></div>
+      </div>
+      <div class="clip">
+        <div class="clip-no">04</div>
+        <h4>氛围向短片</h4>
+        <p style="color:var(--dim);font-size:.8rem">色彩叙事 · 情绪表达</p>
+        <div class="clip-tools"><span class="tool">Premiere Pro</span><span class="tool">AI 调色</span><span class="tool">分镜</span></div>
+      </div>
+      <div class="clip">
+        <div class="clip-no">05</div>
+        <h4>春岚智子 · 剪辑版</h4>
+        <p style="color:var(--dim);font-size:.8rem">AI 素材二次包装</p>
+        <div class="clip-tools"><span class="tool">Premiere Pro</span><span class="tool">AI 处理</span><span class="tool">包装</span></div>
+      </div>
+    </div>
   </div>
-  <div class="video-grid">
-    <div class="clip-card">
-      <h3>剪辑作品 #1</h3>
-      <p style="color:#777;font-size:0.9rem;">节奏向游戏混剪，音画同步与转场设计</p>
-      <div class="tools"><span class="tool">Premiere Pro</span><span class="tool">After Effects</span><span class="tool">调色</span></div>
+</section>
+
+<!-- About -->
+<section class="sec" id="about">
+  <div class="sec-inner">
+    <div class="sec-hd">
+      <div class="label">About</div>
+      <h2>关于我</h2>
+      <p class="sub">技能 & 工具链</p>
     </div>
-    <div class="clip-card">
-      <h3>剪辑作品 #2</h3>
-      <p style="color:#777;font-size:0.9rem;">叙事型 MAD，情绪递进与氛围营造</p>
-      <div class="tools"><span class="tool">Premiere Pro</span><span class="tool">AI 辅助</span><span class="tool">音效设计</span></div>
-    </div>
-    <div class="clip-card">
-      <h3>剪辑作品 #3</h3>
-      <p style="color:#777;font-size:0.9rem;">快节奏卡点混剪，视觉冲击力优先</p>
-      <div class="tools"><span class="tool">Premiere Pro</span><span class="tool">动态排版</span><span class="tool">转场特效</span></div>
-    </div>
-    <div class="clip-card">
-      <h3>剪辑作品 #4</h3>
-      <p style="color:#777;font-size:0.9rem;">氛围向短片，注重色彩与情绪表达</p>
-      <div class="tools"><span class="tool">Premiere Pro</span><span class="tool">AI 调色</span><span class="tool">分镜设计</span></div>
-    </div>
-    <div class="clip-card">
-      <h3>春岚智子 · 剪辑版</h3>
-      <p style="color:#777;font-size:0.9rem;">AI 生成素材的二次剪辑与包装</p>
-      <div class="tools"><span class="tool">Premiere Pro</span><span class="tool">AI 素材处理</span><span class="tool">后期包装</span></div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>🛠 核心工具</h3>
+        <div class="skill-bars">
+          <div class="sb"><span class="sb-name">Premiere Pro</span><div class="sb-bar"><div class="sb-fill" style="width:0" data-w="92"></div></div></div>
+          <div class="sb"><span class="sb-name">After Effects</span><div class="sb-bar"><div class="sb-fill" style="width:0" data-w="78"></div></div></div>
+          <div class="sb"><span class="sb-name">Stable Diffusion</span><div class="sb-bar"><div class="sb-fill" style="width:0" data-w="85"></div></div></div>
+          <div class="sb"><span class="sb-name">AI 视频生成</span><div class="sb-bar"><div class="sb-fill" style="width:0" data-w="80"></div></div></div>
+          <div class="sb"><span class="sb-name">Photoshop</span><div class="sb-bar"><div class="sb-fill" style="width:0" data-w="70"></div></div></div>
+        </div>
+      </div>
+      <div class="about-card">
+        <h3>🎯 求职意向</h3>
+        <p style="color:var(--dim);font-size:.9rem;line-height:2">
+          寻求 <strong style="color:#fff">AIGC 剪辑师</strong> / <strong style="color:#fff">AI 视觉设计师</strong> / <strong style="color:#fff">创意制作</strong> 相关岗位<br>
+          期待将 AI 工具与传统剪辑融合，<br>创造具有独特视觉风格的内容作品。
+        </p>
+      </div>
     </div>
   </div>
 </section>
 
 <footer>
-  <p>寻求 AIGC 剪辑 / AI 视觉设计 / 创意制作相关岗位</p>
-  <div class="contact">
-    <a href="mailto:wangyi@example.com">Email</a>
+  <p style="font-size:1rem;color:#fff;font-weight:700;margin-bottom:.5rem">Let's work together</p>
+  <p>作品集持续更新中 · 欢迎联系交流</p>
+  <div class="f-links">
     <a href="https://space.bilibili.com/" target="_blank" rel="noopener">B站主页</a>
     <a href="#">小红书</a>
+    <a href="mailto:wangyi@example.com">Email</a>
   </div>
-  <p style="margin-top:1.5rem;color:#444;">&copy; 2026 WY Portfolio</p>
+  <p style="margin-top:2rem;font-size:.7rem;color:var(--border)">&copy; 2026 WY</p>
 </footer>
 
 <!-- Lightbox -->
-<div class="lightbox" id="lightbox" onclick="this.classList.remove('active')">
-  <img src="" alt="" id="lightboxImg">
+<div class="lb" id="lb">
+  <div class="lb-counter" id="lbCounter"></div>
+  <div class="lb-nav lb-prev" id="lbPrev">&#10094;</div>
+  <img src="" alt="" id="lbImg">
+  <div class="lb-nav lb-next" id="lbNext">&#10095;</div>
 </div>
 
 <script>
-// Art gallery data
-const artworks = [
-  { file: 'Altria.png', name: 'Altria' },
-  { file: 'Altria2.png', name: 'Altria II' },
-  { file: 'astolf.png', name: 'Astolfo' },
-  { file: 'M2ortis.png', name: 'Mortis II' },
-  { file: 'Mordred.png', name: 'Mordred' },
-  { file: 'Mortis.png', name: 'Mortis' },
-  { file: 'm7zgxpxQiCyl9VQhwbHsK.png', name: 'Concept' },
-  { file: 'saber2.png', name: 'Saber II' },
-  { file: '初华.png', name: '初华' },
-  { file: '初音未来.png', name: '初音未来' },
-  { file: '千咲.png', name: '千咲' },
-  { file: '喵梦.png', name: '喵梦' },
-  { file: '海铃.png', name: '海铃' },
-  { file: '西格莉卡.png', name: '西格莉卡' },
+// Particles
+const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+let W,H,stars=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+for(let i=0;i<80;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,v:Math.random()*.3+.1,o:Math.random()*.5+.3});
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  stars.forEach(s=>{
+    s.y-=s.v;if(s.y<-10){s.y=H+10;s.x=Math.random()*W}
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(139,92,246,${s.o})`;ctx.fill();
+  });
+  const t=Date.now()*.001;
+  for(let i=0;i<3;i++){
+    const x=W*(.2+i*.3)+Math.sin(t+i)*30,y=H*(.3+i*.15)+Math.cos(t*.7+i)*20;
+    const g=ctx.createRadialGradient(x,y,0,x,y,180);
+    g.addColorStop(0,'rgba(139,92,246,.04)');g.addColorStop(.5,'rgba(6,184,212,.02)');g.addColorStop(1,'transparent');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+// Nav scroll
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50)});
+
+// Intersection Observer
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})},{threshold:.15});
+document.querySelectorAll('.g-card,.v-card,.clip').forEach(el=>observer.observe(el));
+
+// Gallery
+const artworks=[
+  {file:'Altria.png',name:'Altria'},
+  {file:'Altria2.png',name:'Altria II'},
+  {file:'astolf.png',name:'Astolfo'},
+  {file:'M2ortis.png',name:'Mortis II'},
+  {file:'Mordred.png',name:'Mordred'},
+  {file:'Mortis.png',name:'Mortis'},
+  {file:'m7zgxpxQiCyl9VQhwbHsK.png',name:'Concept Art'},
+  {file:'saber2.png',name:'Saber II'},
+  {file:'初华.png',name:'初华'},
+  {file:'初音未来.png',name:'初音未来'},
+  {file:'千咲.png',name:'千咲'},
+  {file:'喵梦.png',name:'喵梦'},
+  {file:'海铃.png',name:'海铃'},
+  {file:'西格莉卡.png',name:'西格莉卡'},
 ];
-
-const gallery = document.getElementById('artGallery');
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightboxImg');
-
-artworks.forEach(a => {
-  const card = document.createElement('div');
-  card.className = 'art-card';
-  card.innerHTML = `<img src="assets/art/${a.file}" alt="${a.name}" loading="lazy"><div class="label">${a.name}</div>`;
-  card.onclick = () => {
-    lightbox.classList.add('active');
-    lightboxImg.src = `assets/art/${a.file}`;
-  };
-  gallery.appendChild(card);
+const g=document.getElementById('gallery'),lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCounter=document.getElementById('lbCounter');
+let lbIdx=0;
+artworks.forEach((a,i)=>{
+  const c=document.createElement('div');
+  c.className='g-card';
+  c.innerHTML=`<img src="assets/art/${a.file}" alt="${a.name}" loading="lazy"><div class="g-name">${a.name}</div>`;
+  c.addEventListener('click',()=>{lbIdx=i;openLB()});
+  g.appendChild(c);
+  observer.observe(c);
 });
-</script>
+function openLB(){lbImg.src=`assets/art/${artworks[lbIdx].file}`;lbCounter.textContent=`${lbIdx+1} / ${artworks.length}`;lb.classList.add('active')}
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('active')});
+document.getElementById('lbPrev').addEventListener('click',e=>{e.stopPropagation();lbIdx=(lbIdx-1+artworks.length)%artworks.length;openLB()});
+document.getElementById('lbNext').addEventListener('click',e=>{e.stopPropagation();lbIdx=(lbIdx+1)%artworks.length;openLB()});
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('active'))return;
+  if(e.key==='Escape')lb.classList.remove('active');
+  if(e.key==='ArrowLeft'){lbIdx=(lbIdx-1+artworks.length)%artworks.length;openLB()}
+  if(e.key==='ArrowRight'){lbIdx=(lbIdx+1)%artworks.length;openLB()}
+});
 
+// Skill bars animate on scroll
+const sbObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.sb-fill').forEach(b=>{b.style.width=b.dataset.w+'%'})}});
+},{threshold:.5});
+document.querySelectorAll('.about-card').forEach(c=>sbObserver.observe(c));
+</script>
 </body>
 </html>
