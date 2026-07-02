@@ -313,6 +313,21 @@ footer .ft-note{font-size:.68rem;color:var(--faint);margin-top:.8rem}
   .sec-hd h2{font-size:1.6rem}
   .vid-grid,.clip-grid{grid-template-columns:1fr}
 }
+/* Video Modal */
+#vModal{position:fixed;inset:0;background:rgba(0,0,0,.9);backdrop-filter:blur(8px);z-index:9000;display:none;align-items:center;justify-content:center;padding:20px}
+#vModal.on{display:flex}
+.vmodal-wrap{position:relative;width:100%;max-width:900px;background:#0a0a14;border:1px solid rgba(56,189,248,.25);border-radius:12px;overflow:hidden}
+.vmodal-header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid rgba(56,189,248,.1)}
+.vmodal-title{font-size:14px;color:#94a3b8;font-family:'Space Mono',monospace}
+.vmodal-close{background:none;border:none;color:#64748b;cursor:pointer;font-size:22px;line-height:1;padding:2px 6px;transition:color .2s}
+.vmodal-close:hover{color:#f472b6}
+.vmodal-content{position:relative;background:#000;min-height:200px;display:flex;align-items:center;justify-content:center}
+.vmodal-content video{max-width:100%;max-height:70vh;border-radius:0 0 8px 8px}
+
+@media(max-width:640px){
+  .vmodal-wrap{max-width:100%}
+  .vmodal-content video{max-height:50vh}
+}
 </style>
 </head>
 <body>
@@ -476,6 +491,9 @@ footer .ft-note{font-size:.68rem;color:var(--faint);margin-top:.8rem}
   <p class="ft-note">AI-NATIVE EDITING · 左手 AI 生成 · 右手精剪</p>
 </footer>
 
+<!-- Video Modal -->
+<div id="vModal"><div class="vmodal-wrap"><div class="vmodal-header"><span class="vmodal-title"></span><button class="vmodal-close">✕</button></div><div class="vmodal-content"></div></div></div>
+
 <!-- Lightbox -->
 <div class="lb" id="lb">
   <div class="lb-count" id="lbCount"></div>
@@ -559,9 +577,9 @@ document.getElementById('hsNext').addEventListener('click',()=>hScroll.scrollBy(
 
 // AI Videos
 const vids=[
-  {thumb:'assets/videos/chunlan-cover.jpg',tag:'AI ANIMATION',title:'黑木智子 · 春岚',tech:'AnimateDiff + PR 精剪',desc:'全 AI 生成角色动画，人工精剪卡点'},
-  {thumb:'assets/videos/xiangzi-cover.jpg',tag:'AI CREATIVE',title:'庭中协奏 · 丰川祥子',tech:'SD 图生视频 + AE 合成',desc:'BanG Dream! 后室主题 AI 短片'},
-  {thumb:'assets/videos/guitar-data.png',tag:'AI + 剪辑',title:'那个带走我吉他的女孩',tech:'AI 素材层 + PR 叙事剪辑',desc:'AI 生成素材 → 人工叙事重构'},
+  {thumb:'assets/videos/chunlan-cover.jpg',video:'assets/videos/raw/heimu.mp4',tag:'AI ANIMATION',title:'黑木智子 · 春岚',tech:'AnimateDiff + PR 精剪',desc:'全 AI 生成角色动画，人工精剪卡点'},
+  {thumb:'assets/videos/xiangzi-cover.jpg',video:'assets/videos/raw/xiangzi.mp4',tag:'AI CREATIVE',title:'庭中协奏 · 丰川祥子',tech:'SD 图生视频 + AE 合成',desc:'BanG Dream! 后室主题 AI 短片'},
+  {thumb:'assets/videos/guitar-data.png',video:'assets/videos/raw/nagirl.mp4',tag:'AI + 剪辑',title:'那个带走我吉他的女孩',tech:'AI 素材层 + PR 叙事剪辑',desc:'AI 生成素材 → 人工叙事重构'},
 ];
 const vidGrid=document.getElementById('vidGrid');
 vids.forEach((v,i)=>{
@@ -569,25 +587,54 @@ vids.forEach((v,i)=>{
   el.className='vid-card';
   el.style.transitionDelay=`${i*70}ms`;
   el.innerHTML=`<div class="vid-thumb"><img src="${v.thumb}" alt="${v.title}" loading="lazy"><div class="play"><svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="19" fill="none" stroke="rgba(56,189,248,.5)" stroke-width="1.2"/><polygon points="16,12 16,30 30,21" fill="#38bdf8"/></svg></div></div><div class="vid-body"><div class="vid-tag">${v.tag}</div><h3>${v.title}</h3><div class="vid-tech">${v.tech}</div><p>${v.desc}</p></div>`;
+  el.style.cursor='pointer';
+  el.addEventListener('click',()=>openVideoModal(v.video,v.title));
   vidGrid.appendChild(el);ro.observe(el);
 });
 
 // Editing Clips
 const clips=[
-  {thumb:'assets/clips/春岚智子.jpg',tag:'原创 MAD',title:'春岚智子 · 完整版',tech:'PR · AE · 全流程制作',desc:'从分镜到成片，全流程原创 MAD'},
-  {thumb:'assets/clips/1.jpg',tag:'MAD 混剪',title:'MAD 剪辑 #1',tech:'PR 叙事 · 节奏卡点',desc:'二次元混剪，卡点节奏设计'},
-  {thumb:'assets/clips/2.jpg',tag:'MAD 混剪',title:'MAD 剪辑 #2',tech:'多素材线 · 情感叙事',desc:'多条素材线并行，情感曲线控制'},
-  {thumb:'assets/clips/3.jpg',tag:'AMV',title:'AMV 剪辑 #3',tech:'AE 特效 · 转场设计',desc:'视觉特效密集输出，转场衔接'},
-  {thumb:'assets/clips/4.jpg',tag:'MAD',title:'MAD 剪辑 #4',tech:'音画同步 · 情绪曲线',desc:'BGM 与画面的严格同步，MAD 核心'},
+  {thumb:'assets/clips/春岚智子.jpg',video:'assets/videos/raw/chunlan.mp4',tag:'原创 MAD',title:'春岚智子 · 完整版',tech:'PR · AE · 全流程制作',desc:'从分镜到成片，全流程原创 MAD'},
+  {thumb:'assets/clips/1.jpg',video:'assets/videos/raw/clip1.mp4',tag:'MAD 混剪',title:'MAD 剪辑 #1',tech:'PR 叙事 · 节奏卡点',desc:'二次元混剪，卡点节奏设计'},
+  {thumb:'assets/clips/2.jpg',video:'assets/videos/raw/clip2.mp4',tag:'MAD 混剪',title:'MAD 剪辑 #2',tech:'多素材线 · 情感叙事',desc:'多条素材线并行，情感曲线控制'},
+  {thumb:'assets/clips/3.jpg',video:'assets/videos/raw/clip3.mp4',tag:'AMV',title:'AMV 剪辑 #3',tech:'AE 特效 · 转场设计',desc:'视觉特效密集输出，转场衔接'},
+  {thumb:'assets/clips/4.jpg',video:'assets/videos/raw/clip4.mp4',tag:'MAD',title:'MAD 剪辑 #4',tech:'音画同步 · 情绪曲线',desc:'BGM 与画面的严格同步，MAD 核心'},
 ];
 const clipGrid=document.getElementById('clipGrid');
 clips.forEach((c,i)=>{
   const el=document.createElement('div');
   el.className='clip-card';
   el.style.transitionDelay=`${i*60}ms`;
+  el.style.cursor='pointer';
   el.innerHTML=`<div class="clip-thumb"><img src="${c.thumb}" alt="${c.title}" loading="lazy"><div class="play"><svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="19" fill="none" stroke="rgba(244,114,182,.5)" stroke-width="1.2"/><polygon points="16,12 16,30 30,21" fill="#f472b6"/></svg></div></div><div class="clip-body"><div class="clip-tag">${c.tag}</div><h3>${c.title}</h3><div class="clip-tech">${c.tech}</div><p>${c.desc}</p></div>`;
+  el.addEventListener('click',()=>openVideoModal(c.video,c.title));
   clipGrid.appendChild(el);ro.observe(el);
 });
+
+// Video Modal
+const vModal=document.getElementById('vModal');
+let vPlayer=null;
+function openVideoModal(src,title){
+  if(!vPlayer){
+    vPlayer=document.createElement('video');
+    vPlayer.controls=true;
+    vPlayer.style.cssText='width:100%;height:100%;object-fit:contain;background:#000;border-radius:8px;';
+    vPlayer.autoplay=true;
+    vModal.querySelector('.vmodal-content').appendChild(vPlayer);
+  }
+  vModal.querySelector('.vmodal-title').textContent=title;
+  vPlayer.src=src;
+  vModal.classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeVideoModal(){
+  vModal.classList.remove('on');
+  if(vPlayer){vPlayer.pause();vPlayer.src='';}
+  document.body.style.overflow='';
+}
+vModal.addEventListener('click',e=>{if(e.target===vModal)closeVideoModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVideoModal()});
+document.querySelector('.vmodal-close').addEventListener('click',closeVideoModal);
 
 // Lightbox
 const allLB=[...artworks,...gameAssets];
